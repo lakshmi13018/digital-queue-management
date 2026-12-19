@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Queue Management | HealthCamp Queue{% endblock %}
+{% block content %}
+<div class="page-heading row-between"><div><p class="eyebrow">LIVE PATIENT FLOW</p><h1>Queue Management</h1><p class="muted">Priority patients are listed before normal FIFO registrations.</p></div>
+<form method="post" action="{{ url_for('call_next') }}"><button class="btn primary" type="submit">Call Next Patient →</button></form></div>
+<section class="panel">
+  <div class="panel-heading"><h2>Currently serving</h2></div>
+  {% if serving %}
+    {% for p in serving %}
+    <div class="serving-row"><div><div class="current-token small-token">{{ p.token }}</div><b>{{ p.name }}</b><span class="muted"> · {{ p.priority }}</span></div>
+      <form method="post" action="{{ url_for('complete', patient_id=p.id) }}"><button class="btn success" type="submit">Mark Completed</button></form></div>
+    {% endfor %}
+  {% else %}<div class="empty-state">No patient is currently being served.</div>{% endif %}
+</section>
+<section class="panel">
+  <div class="panel-heading"><h2>Waiting list</h2><span class="count-pill">{{ waiting|length }} waiting</span></div>
+  {% if waiting %}
+  <div class="table-wrap"><table><thead><tr><th>Position</th><th>Token</th><th>Patient</th><th>Age</th><th>Priority</th></tr></thead><tbody>
+  {% for p in waiting %}<tr><td>{{ loop.index }}</td><td class="token-cell">{{ p.token }}</td><td>{{ p.name }}</td><td>{{ p.age }}</td><td><span class="priority {{ p.priority|lower }}">{{ p.priority }}</span></td></tr>{% endfor %}
+  </tbody></table></div>
+  {% else %}<div class="empty-state">The waiting queue is empty.</div>{% endif %}
+</section>
+{% endblock %}

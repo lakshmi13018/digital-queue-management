@@ -1,0 +1,151 @@
+```html
+{% extends "base.html" %}
+
+{% block title %}Patient Token Status | HealthCamp{% endblock %}
+
+{% block content %}
+
+<meta http-equiv="refresh" content="20">
+
+<div class="narrow">
+
+    <section class="panel status-panel center token-success-card">
+
+        <!-- SUCCESS ANIMATION -->
+        <div class="success-animation">✓</div>
+
+        <p class="eyebrow">PATIENT REGISTRATION COMPLETED</p>
+
+        <h1 class="success-heading">Token Generated Successfully!</h1>
+
+        <p class="muted">
+            Your registration is successful. Please keep your token number.
+        </p>
+
+        <!-- TOKEN TICKET -->
+        <div class="generated-ticket">
+
+            <div class="ticket-label">YOUR TOKEN NUMBER</div>
+
+            <div class="generated-token">
+                {{ patient.token }}
+            </div>
+
+            <div class="ticket-divider"></div>
+
+            <div class="ticket-patient">
+
+                <div>
+                    <span>Patient Name</span>
+                    <br>
+                    <strong>{{ patient.name }}</strong>
+                </div>
+
+                <div>
+                    <span>Priority</span>
+                    <br>
+                    <strong>{{ patient.priority }}</strong>
+                </div>
+
+                <div>
+                    <span>Age</span>
+                    <br>
+                    <strong>{{ patient.age }}</strong>
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- QUEUE STATUS -->
+        <h2>Live Queue Status</h2>
+
+        <div class="status-metrics">
+
+            <div>
+                <strong>{{ position if position else '—' }}</strong>
+                <span>Queue Position</span>
+            </div>
+
+            <div>
+                <strong>{{ estimated_wait if position else 0 }} min</strong>
+                <span>Estimated Waiting Time</span>
+            </div>
+
+        </div>
+
+        <p>
+            <span class="status {{ patient.status|lower }}">
+                {{ patient.status }}
+            </span>
+        </p>
+
+        {% if patient.status == 'Waiting' %}
+
+            <div class="notice">
+                ⏳ Please wait until your token is called.
+            </div>
+
+        {% elif patient.status == 'Serving' %}
+
+            <div class="notice">
+                🩺 It is your turn! Please proceed to the doctor.
+            </div>
+
+        {% else %}
+
+            <div class="notice">
+                ✓ Your consultation is completed. Thank you!
+            </div>
+
+        {% endif %}
+
+        <!-- QR CODE -->
+        <div class="panel qr-panel">
+
+            <h3>📱 Scan to Track Your Token</h3>
+
+            <p class="muted">
+                Scan this QR code using your mobile camera to check your queue status.
+            </p>
+
+            <img
+                src="{{ qr_data }}"
+                alt="Patient token status QR code"
+                width="190"
+                height="190"
+            >
+
+            <p class="tiny muted">
+                Your queue status updates automatically.
+            </p>
+
+            <a href="{{ status_url }}" class="text-link">
+                Open Live Token Status
+            </a>
+
+        </div>
+
+        <!-- ACTION BUTTONS -->
+        <div class="registration-actions">
+
+            <a href="{{ url_for('register') }}" class="btn primary next-patient-btn">
+                ➕ Register Next Patient
+            </a>
+
+            <a href="{{ url_for('dashboard') }}" class="btn secondary">
+                🏠 Back to Dashboard
+            </a>
+
+        </div>
+
+    </section>
+
+    <p class="tiny muted center">
+        Waiting time is an approximate estimate and may change depending on the queue.
+    </p>
+
+</div>
+
+{% endblock %}
+```

@@ -1,0 +1,91 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}HealthCamp Queue{% endblock %}</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+{% if session.get('admin_logged_in') %}
+
+<div class="admin-layout">
+
+    <aside class="sidebar">
+        <div class="sidebar-brand">
+            <div class="hospital-logo">✚</div>
+            <h2>HealthCamp</h2>
+            <p>Queue Management System</p>
+        </div>
+
+        <nav class="sidebar-menu">
+            <a href="{{ url_for('dashboard') }}" class="sidebar-link"><span>🏠</span> Dashboard</a>
+            <a href="{{ url_for('register') }}" class="sidebar-link"><span>➕</span> Register Patient</a>
+            <a href="{{ url_for('patients') }}" class="sidebar-link"><span>👨‍⚕️</span> Patients</a>
+            <a href="{{ url_for('queue') }}" class="sidebar-link"><span>🎫</span> Token Queue</a>
+            <a href="{{ url_for('check_status') }}" class="sidebar-link"><span>🔍</span> Check Token</a>
+            <a href="{{ url_for('queue') }}" class="sidebar-link"><span>🩺</span> Doctor Consultation</a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <p>🏥 Digital Health Camp</p>
+            <a href="{{ url_for('logout') }}" class="logout-link">🚪 Logout</a>
+        </div>
+    </aside>
+
+    <main class="main-area">
+        <header class="dashboard-topbar">
+            <div>
+                <h2>Digital Queue Management</h2>
+                <p>Healthcare Administration Dashboard</p>
+            </div>
+            <div class="admin-profile">👤 Administrator</div>
+        </header>
+
+        <div class="dashboard-content">
+
+{% else %}
+
+<div class="public-layout">
+    <header class="public-header">
+        <div>
+            <h2>🏥 HealthCamp</h2>
+            <span>Digital Queue Management System</span>
+        </div>
+    </header>
+
+    <main class="public-content">
+
+{% endif %}
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% for category, message in messages %}
+            <div class="flash-message {{ category }}">{{ message }}</div>
+        {% endfor %}
+    {% endwith %}
+
+    {% block content %}{% endblock %}
+
+{% if session.get('admin_logged_in') %}
+
+        </div>
+        <footer class="dashboard-footer">
+            © 2026 HealthCamp Queue Management System
+        </footer>
+    </main>
+</div>
+
+{% else %}
+
+    </main>
+</div>
+
+{% endif %}
+
+</body>
+</html>
+```

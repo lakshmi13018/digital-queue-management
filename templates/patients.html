@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Patient Records | HealthCamp Queue{% endblock %}
+{% block content %}
+<div class="page-heading"><p class="eyebrow">REGISTRATION RECORDS</p><h1>All Patients</h1><p class="muted">Patient entries stored in the local SQLite database.</p></div>
+<section class="panel">
+{% if patients %}
+<div class="table-wrap"><table><thead><tr><th>Token</th><th>Name</th><th>Age</th><th>Gender</th><th>Priority</th><th>Status</th><th>Registered</th></tr></thead><tbody>
+{% for p in patients %}<tr><td class="token-cell">{{ p.token }}</td><td>{{ p.name }}</td><td>{{ p.age }}</td><td>{{ p.gender }}</td><td>{{ p.priority }}</td><td><span class="status {{ p.status|lower }}">{{ p.status }}</span></td><td>{{ p.created_at[:16].replace('T', ' ') }}</td></tr>{% endfor %}
+</tbody></table></div>
+{% else %}<div class="empty-state">No patient records available yet.</div>{% endif %}
+</section>
+{% endblock %}

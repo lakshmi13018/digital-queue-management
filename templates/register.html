@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Register Patient | HealthCamp Queue{% endblock %}
+{% block content %}
+<div class="page-heading"><p class="eyebrow">PATIENT ENTRY</p><h1>Patient Registration</h1><p class="muted">Register the patient and create a token with a QR code.</p></div>
+<form class="panel form-panel" method="post">
+  <div class="form-grid">
+    <label>Patient name <span>*</span><input name="name" required maxlength="80" placeholder="Enter full name"></label>
+    <label>Age <span>*</span><input name="age" type="number" min="0" max="120" required placeholder="Enter age"></label>
+    <label>Gender <span>*</span><select name="gender" required><option value="">Select gender</option><option>Female</option><option>Male</option><option>Other</option></select></label>
+    <label>Mobile number <span>*</span><input name="phone" type="tel" required maxlength="16" placeholder="+919876543210"><small class="muted">Include country code for SMS, e.g. +91.</small></label>
+    <label class="full">Priority category
+      <select name="priority"><option>Normal</option><option>Emergency</option><option>Elderly</option><option>Pregnant</option><option>Disabled</option></select>
+      <small class="muted">Select a priority category only when appropriate and as directed by camp staff.</small>
+    </label>
+  </div>
+  <div class="form-actions"><a class="btn secondary" href="{{ url_for('dashboard') }}">Cancel</a><button class="btn primary" type="submit">Register & Generate Token →</button></div>
+</form>
+{% endblock %}

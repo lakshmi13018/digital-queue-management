@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}Check Token | HealthCamp Queue{% endblock %}
+{% block content %}
+<div class="narrow">
+  <div class="page-heading center"><p class="eyebrow">PATIENT SELF-SERVICE</p><h1>Check Your Token</h1><p class="muted">Scan the QR code sent with your SMS, or enter your token below.</p></div>
+  <form class="panel form-panel" method="post">
+    <label>Token number<input name="token" required placeholder="Example: 101"></label>
+    <button class="btn primary full-button" type="submit">Check Queue Status</button>
+  </form>
+</div>
+{% endblock %}
