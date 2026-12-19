@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Token Status | HealthCamp Queue{% endblock %}
+{% block content %}
+<div class="narrow">
+  <div class="page-heading center"><p class="eyebrow">YOUR QUEUE UPDATE</p><h1>Patient Token Status</h1></div>
+  <section class="panel status-panel center">
+    <p class="muted">Your token number</p><div class="current-token">{{ patient.token }}</div>
+    <h2>{{ patient.name }}</h2><span class="status {{ patient.status|lower }}">{{ patient.status }}</span>
+    {% if patient.status == 'Waiting' %}
+      <div class="status-metrics"><div><strong>{{ position if position else '—' }}</strong><span>Queue position</span></div><div><strong>{{ estimated_wait }} min</strong><span>Estimated wait</span></div></div>
+    {% elif patient.status == 'Serving' %}<p class="notice">It is your turn. Please proceed to the service counter.</p>
+    {% else %}<p class="notice">Your service has been completed. Thank you.</p>{% endif %}
+    <a class="btn secondary" href="{{ url_for('check_status') }}">Check another token</a>
+  </section>
+  <p class="tiny muted center">Waiting-time estimate is approximate and may change as camp operations progress.</p>
+</div>
+{% endblock %}
