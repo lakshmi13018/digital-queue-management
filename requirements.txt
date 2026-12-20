@@ -1,4 +1,4 @@
-streamlit
+Flask
 gunicorn
-qrcode[pil]>=7.4
-twilio>=9.0
+qrcode[pil]
+twilio
