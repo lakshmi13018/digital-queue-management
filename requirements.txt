@@ -1,4 +1,3 @@
-Flask>=3.0,<4.0
-gunicorn
+streamlit
 qrcode[pil]>=7.4
 twilio>=9.0
